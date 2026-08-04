@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оптика для медицини · Поглинання, розсіювання, інтерференція і дифракція світла</title>
+<script>document.documentElement.classList.add('js');</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101a2c; --ink2:#46536b; --paper:#f4f6fa; --card:#ffffff; --line:#dde4ef;
+  --navy:#0a1122; --navy2:#101c38; --navyline:#24345c;
+  --amber:#ff9f1c; --cyan:#00b4d8; --violet:#8338ec; --green:#2dc653; --red:#ef476f;
+  --disp:'Unbounded',Arial,sans-serif; --body:'Golos Text',Verdana,sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(#d9e0ec 1px,transparent 1.4px);background-size:26px 26px;
+  padding-top:66px;overflow-x:hidden}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+::selection{background:#ffd166;color:#101a2c}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+nav::before{content:"";display:block;height:4px;
+  background:linear-gradient(90deg,#7a2cff,#2f6bff,#00b4d8,#2dc653,#ffd60a,#ff9100,#ef233c)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:22px}
+.brand{font-family:var(--disp);font-weight:800;font-size:14px;letter-spacing:.06em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--violet)}
+.navlinks{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{position:relative;text-decoration:none;color:var(--ink2);font-weight:600;font-size:13px;
+  padding:8px 12px;border-radius:8px;white-space:nowrap;transition:color .2s}
+.navlinks a:hover{color:var(--ink);background:#eef2f8}
+.navlinks a.active{color:var(--ink)}
+.navlinks a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#00b4d8,#8338ec)}
+
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;background:var(--navy);color:#fff;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,rgba(10,17,34,.92) 25%,rgba(10,17,34,.55) 60%,rgba(10,17,34,.25))}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;
+  align-items:center;width:100%;padding-top:56px;padding-bottom:56px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#6fd3ea;
+  display:flex;align-items:center;gap:10px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:#2dc653;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,198,83,.55)}70%{box-shadow:0 0 0 10px rgba(45,198,83,0)}100%{box-shadow:0 0 0 0 rgba(45,198,83,0)}}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.8vw,58px);line-height:1.08;margin:18px 0 8px}
+h1 .hl{color:#ffd60a}
+.hero-sub{font-family:var(--disp);font-weight:400;font-size:clamp(15px,2vw,21px);color:#aebfe6;
+  position:relative;display:inline-block;padding-bottom:12px}
+.hero-sub::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;border-radius:2px;
+  background:linear-gradient(90deg,#7a2cff,#00b4d8,#2dc653,#ffd60a,#ff6d00,#ef233c)}
+.lead{margin-top:20px;max-width:56ch;font-size:16.5px;line-height:1.65;color:#b9c6e2}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:12.5px;color:#cfdaf3;
+  font-weight:500;background:rgba(255,255,255,.04)}
+.chip.author{border-color:rgba(255,159,28,.6);color:#ffd9a1;background:rgba(255,159,28,.08)}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 24px;border-radius:12px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-amber{background:var(--amber);color:#231303;box-shadow:0 8px 24px rgba(255,159,28,.35)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+.hero-lab{background:linear-gradient(165deg,rgba(22,36,74,.85),rgba(10,17,34,.9));border:1px solid var(--navyline);
+  border-radius:18px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.hero-lab h3{font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:#8fa0c4;margin-bottom:6px}
+.prism-svg{width:100%;height:auto;display:block}
+.prism-svg .ray{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.prism-svg .out{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+.lambda-widget{margin-top:14px;border-top:1px dashed var(--navyline);padding-top:16px}
+.lambda-widget label{font-size:13px;color:#9fb0d4;display:flex;justify-content:space-between;margin-bottom:8px}
+.lambda-widget output{font-family:var(--mono);font-weight:600;color:#fff}
+.wl-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.wl-swatch{width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.85);
+  box-shadow:0 0 22px currentColor;transition:background .15s}
+.wl-name{font-family:var(--mono);font-size:14px;color:#e6ecfb}
+.wl-name b{color:#fff}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;
+  background:#2a3a5f;outline:none;cursor:pointer}
+input[type=range].wl{background:linear-gradient(90deg,#7a2cff,#2f6bff,#00c2d8,#39d353,#ffd60a,#ff9100,#ff3b3b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;
+  background:#fff;border:3px solid var(--acc,#00b4d8);box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;
+  border:3px solid var(--acc,#00b4d8);cursor:pointer}
+
+.ticker{background:var(--navy);border-top:1px solid var(--navyline);border-bottom:1px solid var(--navyline);
+  overflow:hidden;padding:12px 0}
+.ticker-track{display:flex;gap:3rem;width:max-content;animation:tick 42s linear infinite}
+.ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:#7f8db1;white-space:nowrap}
+.ticker i{font-style:normal;color:#ffd60a;margin-right:10px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.sec{padding:96px 0;position:relative;overflow:hidden}
+.sec-alt{background:#eef2f8}
+.sec-head{position:relative;margin-bottom:44px}
+.sec-num{position:absolute;top:-64px;left:-10px;font-family:var(--disp);font-weight:800;font-size:130px;
+  color:rgba(16,26,44,.05);pointer-events:none;user-select:none}
+.sec-dark .sec-num{color:rgba(255,255,255,.05)}
+.kicker2{font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--acc,#00b4d8);font-weight:600}
+.sec-head h2{font-family:var(--disp);font-weight:800;font-size:clamp(26px,3.6vw,42px);margin-top:10px}
+.sec-head .accent-bar{width:64px;height:5px;border-radius:3px;background:var(--acc,#00b4d8);margin-top:16px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}
+.cols.flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.cols.flip .theory{order:2}
+
+.theory p{font-size:15.5px;line-height:1.7;color:var(--ink2);margin-bottom:14px}
+.theory p strong{color:var(--ink)}
+.defbox{background:var(--card);border-left:4px solid var(--acc,#00b4d8);border-radius:0 12px 12px 0;
+  padding:16px 20px;box-shadow:0 6px 20px rgba(20,32,60,.06);margin:18px 0;font-size:15px;line-height:1.6}
+.defbox b{color:var(--ink)}
+.formula{background:var(--navy);color:#cfe3ff;border-radius:12px;padding:16px 20px;margin:18px 0;
+  font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:19px;line-height:1.6;
+  box-shadow:0 10px 26px rgba(10,17,34,.22)}
+.formula small{display:block;font-family:var(--body);font-style:normal;font-size:12.5px;color:#8fa0c4;
+  margin-top:8px;line-height:1.5}
+ul.medic{list-style:none;margin-top:6px}
+ul.medic li{position:relative;padding:9px 0 9px 30px;font-size:14.5px;color:var(--ink2);
+  border-bottom:1px dashed var(--line)}
+ul.medic li::before{content:"✚";position:absolute;left:2px;color:var(--acc,#ef476f);font-weight:700}
+ul.medic li b{color:var(--ink)}
+.tip{margin-top:20px;background:#fff8ec;border:1px solid #ffe1ae;border-radius:12px;padding:14px 18px;
+  font-size:14px;line-height:1.6;color:#7a5410}
+.tip b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:#c07d0a}
+
+.lab{background:linear-gradient(165deg,#101d3d,#0a1122);border:1px solid var(--navyline);border-radius:18px;
+  padding:24px;color:#dbe4f5;box-shadow:0 26px 60px rgba(10,17,34,.35)}
+.lab h4{font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--acc,#00b4d8);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.lab h4::after{content:"";flex:1;height:1px;background:var(--navyline)}
+.ctl{margin:13px 0}
+.ctl label{display:flex;justify-content:space-between;font-size:13px;color:#9fb0d4;margin-bottom:7px}
+.ctl output{font-family:var(--mono);color:#fff;font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pbtn{background:#16244a;border:1px solid #2c3f6d;color:#cfdaf3;padding:8px 13px;border-radius:999px;
+  font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.pbtn:hover{transform:translateY(-2px);border-color:var(--acc,#00b4d8)}
+.pbtn.on{border-color:var(--acc,#00b4d8);color:#fff;background:#1d2f5e}
+.ros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ro{background:#0a1122;border:1px solid #2a3a5f;border-radius:10px;padding:10px 14px}
+.ro span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7f8db1;margin-bottom:4px}
+.ro b{font-family:var(--mono);font-size:20px;color:var(--acc,#00b4d8)}
+.lab canvas{display:block;width:100%;border-radius:10px;background:#0c1428}
+.lab .note{font-size:12.5px;color:#8fa0c4;margin-top:12px;line-height:1.55}
+.lab-error{color:#ff8fa8;font-size:13px;padding:10px;border:1px dashed #ef476f;border-radius:8px;margin-top:10px}
+
+.bench{display:flex;align-items:center;gap:0;margin:20px 0 6px;height:120px}
+.beam{height:10px;flex:1;border-radius:5px;transition:opacity .15s}
+.cuvette{width:84px;height:118px;border:2px solid rgba(255,255,255,.4);border-top:none;border-radius:0 0 12px 12px;
+  position:relative;overflow:hidden;background:rgba(255,255,255,.05);flex:none}
+.cuvette .liquid{position:absolute;left:0;right:0;bottom:0;height:82%;transition:background .15s}
+.cuvette span{position:absolute;bottom:4px;width:100%;text-align:center;font-size:9.5px;
+  letter-spacing:.16em;color:rgba(255,255,255,.65)}
+
+.det-row{display:flex;gap:12px;margin-top:14px}
+.det{flex:1;background:#0a1122;border:1px solid #2a3a5f;border-radius:10px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px}
+.det .lamp{width:22px;height:22px;border-radius:50%;flex:none;transition:all .15s;border:1px solid rgba(255,255,255,.3)}
+.det div{font-size:11.5px;line-height:1.4;color:#9fb0d4}
+.det b{display:block;color:#fff;font-family:var(--mono);font-size:14px}
+
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabbtn{background:transparent;border:1px solid var(--navyline);color:#9fb0d4;padding:9px 16px;border-radius:10px;
+  font-family:var(--body);font-weight:700;font-size:13px;cursor:pointer;transition:all .2s}
+.tabbtn:hover{color:#fff}
+.tabbtn.on{background:var(--acc,#2dc653);border-color:var(--acc,#2dc653);color:#08131f}
+.demo{display:none}.demo.show{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.terms{margin-top:34px;display:grid;gap:12px}
+.term{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:18px 22px;
+  transition:transform .25s,border-color .25s,box-shadow .25s}
+.term:hover{transform:translateX(8px);border-color:var(--tc);box-shadow:0 12px 30px rgba(20,32,60,.09)}
+.term .n{width:44px;height:44px;border:2px solid var(--tc);color:var(--tc);border-radius:10px;
+  display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:15px}
+.term h3{font-family:var(--disp);font-size:15.5px;font-weight:600;margin-bottom:5px}
+.term p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+
+.sec-dark{color:#fff;background:
+  radial-gradient(900px 420px at 12% 0%,rgba(131,56,236,.16),transparent 60%),
+  radial-gradient(800px 420px at 90% 100%,rgba(0,180,216,.13),transparent 60%),var(--navy)}
+.med-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.med-card{background:var(--navy2);border:1px solid var(--navyline);border-radius:16px;padding:26px 24px;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.med-card:hover{transform:translateY(-7px);border-color:var(--acc);box-shadow:0 22px 44px rgba(0,0,0,.4)}
+.med-card .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);color:var(--acc);margin-bottom:16px;transition:transform .3s}
+.med-card:hover .icon{transform:scale(1.12) rotate(-4deg)}
+.med-card h3{font-family:var(--disp);font-size:15px;font-weight:600;margin-bottom:9px}
+.med-card p{font-size:13.5px;line-height:1.65;color:#a9b7d6}
+.tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:4px 11px}
+
+.quiz-wrap{max-width:780px;margin:0 auto}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 38px;
+  box-shadow:0 20px 50px rgba(20,32,60,.1)}
+.qprog{display:flex;gap:6px;margin-bottom:24px}
+.qseg{flex:1;height:6px;border-radius:3px;background:#e4e9f3;transition:background .3s}
+.qseg.done{background:var(--green)}
+.qseg.cur{background:var(--violet);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+.qcount{font-family:var(--mono);font-size:12.5px;color:var(--ink2);letter-spacing:.1em;margin-bottom:10px}
+.qq{font-family:var(--disp);font-weight:600;font-size:19px;line-height:1.4;margin-bottom:22px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fbfcfe;
+  border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+  font-family:var(--body);font-size:15px;color:var(--ink);cursor:pointer;
+  transition:border-color .2s,transform .15s,background .2s}
+.opt:hover:not(:disabled){border-color:var(--violet);transform:translateX(4px)}
+.opt .lt{width:30px;height:30px;border-radius:8px;background:#eef1f8;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:600;font-size:13px;flex:none}
+.opt.correct{border-color:var(--green);background:#eafbf0}
+.opt.correct .lt{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fdeef3;animation:shake .35s}
+.opt.wrong .lt{background:var(--red);color:#fff}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt:disabled{cursor:default}
+.qexplain{background:#f2effd;border-left:4px solid var(--violet);border-radius:0 10px 10px 0;padding:14px 18px;
+  font-size:14px;line-height:1.6;color:#3c3160;margin:14px 0;display:none;animation:fadeUp .4s}
+.qexplain.show{display:block}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.qscore{font-family:var(--mono);font-size:14px;color:var(--ink2)}
+.qnext{background:var(--violet);color:#fff;border:none;border-radius:10px;padding:12px 22px;
+  font-family:var(--body);font-weight:700;font-size:14px;cursor:pointer;display:none;
+  transition:transform .2s,box-shadow .2s}
+.qnext.show{display:inline-block}
+.qnext:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(131,56,236,.35)}
+.qresult{text-align:center;padding:20px 0}
+.qresult .big{font-size:56px}
+.qresult h3{font-family:var(--disp);font-size:26px;margin:12px 0 6px}
+.qresult p{color:var(--ink2);margin-bottom:22px;line-height:1.6}
+
+.cheat-row{display:flex;gap:16px;overflow-x:auto;padding:10px 4px 24px;scroll-snap-type:x mandatory}
+.cheat{min-width:250px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);
+  border-top:4px solid var(--acc,#ef476f);border-radius:12px;padding:20px 22px;
+  transition:transform .25s,box-shadow .25s}
+.cheat:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(20,32,60,.12)}
+.cheat .f{font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;margin-bottom:10px}
+.cheat .t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc,#ef476f)}
+
+footer{background:var(--navy);color:#a9b7d6;position:relative}
+footer::before{content:"";display:block;height:4px;
+  background:linear-gradient(90deg,#7a2cff,#2f6bff,#00b4d8,#2dc653,#ffd60a,#ff9100,#ef233c)}
+.foot-grid{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:40px;padding:60px 0 40px}
+.foot-grid h4{font-family:var(--disp);color:#fff;font-size:15px;margin-bottom:14px}
+.foot-grid p{font-size:13.5px;line-height:1.7}
+.foot-grid a{color:#a9b7d6;text-decoration:none;font-size:13.5px;display:block;padding:4px 0;transition:color .2s}
+.foot-grid a:hover{color:#ffd60a}
+.author-card{border:1px solid var(--navyline);border-radius:14px;padding:18px 20px;background:var(--navy2)}
+.author-card b{color:#ffd9a1;display:block;font-size:14.5px;margin-bottom:6px}
+.foot-bottom{border-top:1px solid var(--navyline);padding:18px 0;font-size:12.5px;display:flex;
+  justify-content:space-between;gap:14px;flex-wrap:wrap}
+#toTop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--ink);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;
+  transition:all .3s;z-index:90;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px);background:var(--violet)}
+
+/* анімації появи діють ЛИШЕ якщо JS увімкнено — без JS сторінка повністю видима */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .cols,.cols.flip{grid-template-columns:1fr}
+  .cols.flip .theory{order:0}
+  .med-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .med-grid{grid-template-columns:1fr}
+  .quiz-card{padding:26px 20px}
+  .sec{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">ОПТИКА<em>·МЕДИЦИНІ</em></div>
+    <div class="navlinks">
+      <a href="#theory" data-sec="theory">Огляд</a>
+      <a href="#absorb" data-sec="absorb">Поглинання</a>
+      <a href="#scatter" data-sec="scatter">Розсіювання</a>
+      <a href="#interf" data-sec="interf">Інтерференція</a>
+      <a href="#diffr" data-sec="diffr">Дифракція</a>
+      <a href="#medicine" data-sec="medicine">У медицині</a>
+      <a href="#quiz" data-sec="quiz">Тест</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-inner container">
+    <div>
+      <p class="kicker"><span class="dot"></span>Медичний коледж · 1 курс · Фізика · Інтерактивний урок</p>
+      <h1>Поглинання і розсіювання <span class="hl">світла</span></h1>
+      <p class="hero-sub">Інтерференція і дифракція світлових хвиль</p>
+      <p class="lead">Чому пульсоксиметр «світить» пальцю червоним? Чому небо блакитне? Як дифракційна гратка допомагає аналізувати кров? Керуйте спрощеними оптичними моделями — і з’ясуйте самі.</p>
+      <div class="hero-chips">
+        <span class="chip">λ = 380–780 нм</span>
+        <span class="chip">4 явища · 5 симуляцій</span>
+        <span class="chip author">Підготував викладач фізики і астрономії Анікушин Роман Сергійович</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#absorb">▶ Дослідити явища</a>
+        <a class="btn btn-ghost" href="#quiz">Перевірити себе</a>
+      </div>
+    </div>
+    <div class="hero-lab">
+      <h3>Оптична лава · дослід №0</h3>
+      <svg class="prism-svg" viewBox="0 0 420 240" aria-hidden="true">
+        <line class="ray" x1="8" y1="118" x2="158" y2="132" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="210,42 138,196 282,196" fill="rgba(150,180,255,.09)" stroke="#9fb3d9" stroke-width="2"/>
+        <g stroke-width="3" stroke-linecap="round" fill="none">
+          <line class="out" x1="262" y1="140" x2="414" y2="58"  stroke="#8a2be2"/>
+          <line class="out" x1="262" y1="140" x2="416" y2="84"  stroke="#4361ee" style="animation-delay:.2s"/>
+          <line class="out" x1="262" y1="140" x2="418" y2="110" stroke="#00b4d8" style="animation-delay:.4s"/>
+          <line class="out" x1="262" y1="140" x2="418" y2="136" stroke="#2dc653" style="animation-delay:.6s"/>
+          <line class="out" x1="262" y1="140" x2="418" y2="162" stroke="#ffd60a" style="animation-delay:.8s"/>
+          <line class="out" x1="262" y1="140" x2="416" y2="188" stroke="#ff9100" style="animation-delay:1s"/>
+          <line class="out" x1="262" y1="140" x2="414" y2="214" stroke="#ef233c" style="animation-delay:1.2s"/>
+        </g>
+        <text x="20" y="100" fill="#7f8db1" font-size="11" font-family="monospace">біле світло</text>
+        <text x="330" y="46" fill="#7f8db1" font-size="11" font-family="monospace">спектр</text>
+      </svg>
+      <div class="lambda-widget">
+        <label for="heroWL">Оберіть довжину хвилі <output id="heroWLv">λ = 550 нм</output></label>
+        <input type="range" class="wl" id="heroWL" min="380" max="780" step="1" value="550">
+        <div class="wl-row">
+          <div class="wl-swatch" id="heroSwatch"></div>
+          <div class="wl-name">Це — <b id="heroName">зелене</b> світло</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+  <span><i>✦</i>λ = c · ν</span><span><i>✦</i>Поглинання</span><span><i>✦</i>Розсіювання</span>
+  <span><i>✦</i>Інтерференція</span><span><i>✦</i>Дифракція</span><span><i>✦</i>Когерентність</span>
+  <span><i>✦</i>Закон Бугера–Ламберта–Бера</span><span><i>✦</i>Принцип Гюйгенса–Френеля</span>
+  <span><i>✦</i>Дифракційні гратки</span><span><i>✦</i>Оптична густина</span><span><i>✦</i>Пульсоксиметрія</span>
+</div></div>
+
+<main>
+<section class="sec" id="theory">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">00</span>
+      <p class="kicker2" style="--acc:#00b4d8">Перш ніж почати</p>
+      <h2>Чотири долі світлової хвилі</h2>
+      <div class="accent-bar" style="--acc:#00b4d8"></div>
+    </header>
+    <div class="cols">
+      <div class="theory reveal">
+        <p>Світло — це <strong>електромагнітна хвиля</strong>, яку бачить людське око: діапазон довжин хвиль приблизно <strong>380–780 нм</strong>. Потрапляючи в речовину, світлова хвиля може змінити свою долю чотирма способами.</p>
+        <div class="formula">c = λ · ν ≈ 3·10⁸ м/с<small>c — швидкість світла, λ — довжина хвилі, ν — частота. Колір світла визначається саме довжиною хвилі λ.</small></div>
+        <p>Кожне з явищ нижче має <strong>прямий вихід у клінічну практику</strong>: від аналізів крові до лікування жовтяниці новонароджених.</p>
+      </div>
+      <div class="terms reveal">
+        <div class="term" style="--tc:#ff9f1c"><div class="n">01</div><div><h3>Поглинання</h3><p>Енергія фотона передається атомам і молекулам речовини — світло «зникає», перетворюючись на тепло або хімічну енергію.</p></div></div>
+        <div class="term" style="--tc:#00b4d8"><div class="n">02</div><div><h3>Розсіювання</h3><p>Неоднорідності середовища змінюють напрямок поширення світла — пучок «розпливається» в сторони.</p></div></div>
+        <div class="term" style="--tc:#8338ec"><div class="n">03</div><div><h3>Інтерференція</h3><p>Додавання когерентних хвиль, що дає стійку картину максимумів (світло) і мінімумів (темрява).</p></div></div>
+        <div class="term" style="--tc:#2dc653"><div class="n">04</div><div><h3>Дифракція</h3><p>Огинання хвилями перешкод і країв отворів — світло відхиляється від прямолінійного шляху.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="absorb">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <p class="kicker2" style="--acc:#ff9f1c">Теорія · Практикум</p>
+      <h2>Поглинання світла</h2>
+      <div class="accent-bar" style="--acc:#ff9f1c"></div>
+    </header>
+    <div class="cols">
+      <div class="theory reveal">
+        <p>Коли пучок світла проходить крізь розчин, частина фотонів «втрачається»: їхня енергія йде на <strong>збудження молекул</strong>. Кількісно це описує <strong>закон Бугера–Ламберта–Бера</strong>:</p>
+        <div class="formula">I = I₀ · 10<sup>−ε·c·l</sup> &nbsp;&nbsp; A = ε·c·l = lg(I₀/I)<small>I₀, I — інтенсивності до і після шару; ε — молярний коефіцієнт поглинання; c — концентрація; l — товщина шару; A — оптична густина.</small></div>
+        <div class="defbox" style="--acc:#ff9f1c"><b>Головна ідея:</b> оптична густина A <b>лінійно</b> залежить від концентрації речовини. Виміряв, скільки світла «зникло», — дізнався концентрацію.</div>
+        <ul class="medic">
+          <li><b>Спектрофотометрія:</b> визначення білків, глюкози, гемоглобіну в крові та сечі.</li>
+          <li><b>Пульсоксиметрія:</b> HbO₂ і Hb по-різному поглинають 660 нм та 940 нм → прилад рахує SpO₂.</li>
+          <li><b>Фототерапія жовтяниці:</b> білірубін сильно поглинає синє світло ≈ 450 нм.</li>
+        </ul>
+        <div class="tip"><b>Порада викладача</b>Оберіть білірубін і поставте λ = 450 нм: саме тому новонароджених із жовтяницею «засвічують» синіми лампами.</div>
+      </div>
+      <div class="lab reveal" style="--acc:#ff9f1c" id="labAbsorb">
+        <h4>Симуляція · Кювета з розчином</h4>
+        <div class="presets">
+          <button class="pbtn on" data-sub="hbo2">Оксигемоглобін HbO₂</button>
+          <button class="pbtn" data-sub="hb">Гемоглобін Hb</button>
+          <button class="pbtn" data-sub="bil">Білірубін</button>
+        </div>
+        <div class="bench">
+          <div class="beam" id="beamIn"></div>
+          <div class="cuvette"><div class="liquid" id="liquid"></div><span>КЮВЕТА</span></div>
+          <div class="beam" id="beamOut"></div>
+        </div>
+        <div class="ctl"><label>Концентрація c <output id="abCv">3.0 од.</output></label>
+          <input type="range" id="abC" min="0" max="10" step="0.1" value="3"></div>
+        <div class="ctl"><label>Товщина шару l <output id="abLv">1.0 см</output></label>
+          <input type="range" id="abL" min="0.2" max="3" step="0.1" value="1"></div>
+        <div class="ctl"><label>Довжина хвилі λ <output id="abWLv">542 нм</output></label>
+          <input type="range" class="wl" id="abWL" min="380" max="780" step="1" value="542"></div>
+        <canvas id="abChart" style="height:120px;margin-top:8px"></canvas>
+        <div class="ros">
+          <div class="ro"><span>Оптична густина A</span><b id="roA">—</b></div>
+          <div class="ro"><span>Пропускання T</span><b id="roT">—</b></div>
+        </div>
+        <p class="note">Крива — спектр поглинання обраної речовини; жовта лінія — ваша λ. Порівняйте HbO₂ і Hb при 660 нм — на цьому працює пульсоксиметр.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="scatter">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <p class="kicker2" style="--acc:#00b4d8">Теорія · Практикум</p>
+      <h2>Розсіювання світла</h2>
+      <div class="accent-bar" style="--acc:#00b4d8"></div>
+    </header>
+    <div class="cols flip">
+      <div class="theory reveal">
+        <p><strong>Розсіювання</strong> — зміна напрямку світла на неоднорідностях середовища. Якщо частинки значно менші за довжину хвилі, працює <strong>релєївське розсіювання</strong>:</p>
+        <div class="formula">I<sub>розс</sub> ∝ 1 / λ⁴<small>Інтенсивність розсіяного світла обернено пропорційна четвертому степеню довжини хвилі.</small></div>
+        <p>Синє світло (λ ≈ 450 нм) розсіюється у <strong>≈ 5 разів сильніше</strong> за червоне (λ ≈ 650 нм). Тому небо блакитне, захід сонця — багряний, а дим здається блакитнуватим (<strong>ефект Тіндаля</strong>).</p>
+        <ul class="medic">
+          <li><b>Нефелометрія і турбидиметрія:</b> за розсіюванням світла вимірюють білки плазми, С-реактивний білок.</li>
+          <li><b>Катаракта:</b> хрусталик мутніє, коли його волокна починають сильно розсіювати світло.</li>
+        </ul>
+        <div class="tip"><b>Порада викладача</b>Посуньте λ у бік фіолетового: бічний детектор «спалахне», а промінь, що пройшов, потеплішає — синє світло «викрадено» розсіюванням.</div>
+      </div>
+      <div class="lab reveal" style="--acc:#00b4d8" id="labScatter">
+        <h4>Симуляція · Пучок у каламутному середовищі</h4>
+        <canvas id="scC" style="height:215px"></canvas>
+        <div class="ctl" style="margin-top:16px"><label>Довжина хвилі λ <output id="scWLv">480 нм</output></label>
+          <input type="range" class="wl" id="scWL" min="380" max="780" step="1" value="480"></div>
+        <div class="ctl"><label>Густина частинок <output id="scDv">60%</output></label>
+          <input type="range" id="scD" min="0" max="100" step="1" value="60"></div>
+        <div class="det-row">
+          <div class="det"><div class="lamp" id="lampSide"></div><div>Детектор <b>збоку</b> (як небо)<span id="scSide">×1.9</span></div></div>
+          <div class="det"><div class="lamp" id="lampFwd"></div><div>Детектор <b>напрямку</b> (як сонце в імлі)<span id="scFwd">−60%</span></div></div>
+        </div>
+        <div class="ros">
+          <div class="ro"><span>Розсіювання відн. зеленого</span><b id="scMult">×1.9</b></div>
+          <div class="ro"><span>Закон</span><b style="font-size:15px">I ∝ 1/λ⁴</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="interf">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <p class="kicker2" style="--acc:#8338ec">Теорія · Практикум</p>
+      <h2>Інтерференція світлових хвиль</h2>
+      <div class="accent-bar" style="--acc:#8338ec"></div>
+    </header>
+    <div class="cols">
+      <div class="theory reveal">
+        <p>Дві <strong>когерентні</strong> хвилі (однакова частота, стала різниця фаз), накладаючись, утворюють стійку картину: в одних точках вони підсилюють одна одну, в інших — гасять.</p>
+        <div class="formula">Максимум: Δ = m·λ<br>Мінімум: Δ = (2m+1)·λ/2<small>Δ — різниця ходу хвиль, m = 0, 1, 2… — порядок максимуму.</small></div>
+        <p>У досліді Юнга на екрані виникають рівні світлі й темні смуги. Їхній період:</p>
+        <div class="formula">Δx = λ·L / d<small>d — відстань між щілинами, L — відстань до екрана.</small></div>
+        <ul class="medic">
+          <li><b>Веселкові плівки:</b> мильні бульбашки, масляні плями — інтерференція у тонких плівках.</li>
+          <li><b>Просвітління оптики:</b> покриття лінз мікроскопів, ендоскопів і окулярів гасить відбиття.</li>
+          <li><b>Кільця Ньютона:</b> контроль якості шліфування лінз.</li>
+        </ul>
+        <div class="lab reveal" style="--acc:#8338ec;margin-top:18px" id="labFilm">
+          <h4>Тонка плівка · n = 1,33</h4>
+          <canvas id="filmC" style="height:170px"></canvas>
+          <div class="ctl" style="margin-top:12px"><label>Макс. товщина плівки d <output id="fdV">600 нм</output></label>
+            <input type="range" id="fd" min="100" max="1500" step="10" value="600"></div>
+        </div>
+      </div>
+      <div class="lab reveal" style="--acc:#8338ec" id="labYoung">
+        <h4>Дослід Юнга · дві щілини</h4>
+        <canvas id="youngC" style="height:300px"></canvas>
+        <div class="ctl" style="margin-top:16px"><label>Довжина хвилі λ <output id="yWLv">550 нм</output></label>
+          <input type="range" class="wl" id="yWL" min="380" max="780" step="5" value="550"></div>
+        <div class="ctl"><label>Відстань між щілинами d <output id="yDv">0.30 мм</output></label>
+          <input type="range" id="yD" min="0.1" max="1" step="0.01" value="0.3"></div>
+        <div class="ctl"><label>Відстань до екрана L <output id="yLv">1.0 м</output></label>
+          <input type="range" id="yL" min="0.5" max="3" step="0.1" value="1"></div>
+        <div class="ros">
+          <div class="ro"><span>Період смуг Δx</span><b id="roDX">—</b></div>
+          <div class="ro"><span>Колір смуг</span><b id="roCol" style="font-size:15px">зелений</b></div>
+        </div>
+        <p class="note" id="yNote">Хвилі від двох щілин накладаються — на екрані смуги через одну: світло / темрява.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="diffr">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <p class="kicker2" style="--acc:#2dc653">Теорія · Практикум</p>
+      <h2>Дифракція світлових хвиль</h2>
+      <div class="accent-bar" style="--acc:#2dc653"></div>
+    </header>
+    <div class="cols flip">
+      <div class="theory reveal">
+        <p><strong>Дифракція</strong> — огинання хвилями перешкод. За <strong>принципом Гюйгенса–Френеля</strong>, кожна точка фронту хвилі сама стає джерелом вторинних хвиль.</p>
+        <div class="defbox" style="--acc:#2dc653">Дифракція помітна, коли розмір перешкоди або отвору <b>сузірний із довжиною хвилі</b> світла (сотні нанометрів).</div>
+        <p><strong>Дифракційна гратка</strong> — тисячі рівних паралельних штрихів. Вона розкладає біле світло на спектри:</p>
+        <div class="formula">d·sin θ = m·λ<small>d — період гратки, m = 0, ±1, ±2… — порядок максимуму.</small></div>
+        <ul class="medic">
+          <li><b>Спектрометри з гратками:</b> точні біохімічні аналізи крові.</li>
+          <li><b>Рентгеноструктурний аналіз:</b> дифракція на кристалах відкрила подвійну спіраль ДНК (Р. Франклін, 1952).</li>
+          <li><b>Веселка на CD/DVD:</b> доріжки диска — відбивальна гратка.</li>
+        </ul>
+        <div class="tip"><b>Порада викладача</b>Збільшіть кількість штрихів N: кути між спектрами стануть більшими. Тому в точних приладах ставлять гратки 1200 штр/мм і більше.</div>
+      </div>
+      <div class="lab reveal" style="--acc:#2dc653" id="labDiffr">
+        <h4>Лабораторія дифракції</h4>
+        <div class="tabs">
+          <button class="tabbtn on" data-t="grating">Дифракційна гратка</button>
+          <button class="tabbtn" data-t="slit">Одна щілина</button>
+        </div>
+        <div class="demo show" id="demoGrating">
+          <canvas id="grC" style="height:330px"></canvas>
+          <div class="ctl" style="margin-top:14px"><label>Кількість штрихів N <output id="grNv">600 штр/мм</output></label>
+            <input type="range" id="grN" min="300" max="1200" step="50" value="600"></div>
+          <div class="ros">
+            <div class="ro"><span>Період гратки d</span><b id="roGD">—</b></div>
+            <div class="ro"><span>Макс. порядок (λ=550)</span><b id="roGM">—</b></div>
+          </div>
+          <p class="note">Нульовий порядок — білий, вищі порядки — веселкові спектри (червоний відхиляється найсильніше).</p>
+        </div>
+        <div class="demo" id="demoSlit">
+          <canvas id="slC" style="height:250px"></canvas>
+          <div class="ctl" style="margin-top:14px"><label>Ширина щілини a <output id="slAv">30 мкм</output></label>
+            <input type="range" id="slA" min="5" max="100" step="1" value="30"></div>
+          <div class="ctl"><label>Довжина хвилі λ <output id="slWLv">550 нм</output></label>
+            <input type="range" class="wl" id="slWL" min="380" max="780" step="5" value="550"></div>
+          <div class="ros">
+            <div class="ro"><span>Ширина центр. макс. (L = 1 м)</span><b id="roSW">—</b></div>
+            <div class="ro"><span>Мінімуми</span><b style="font-size:14px">a·sinθ = k·λ</b></div>
+          </div>
+          <p class="note">Вужча щілина → ширша дифракційна картина. Крива знизу — розподіл інтенсивності sinc².</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-dark" id="medicine">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <p class="kicker2" style="--acc:#ffd60a">Хвилі рятують життя</p>
+      <h2 style="color:#fff">Оптика в клінічній практиці</h2>
+      <div class="accent-bar" style="--acc:#ffd60a"></div>
+    </header>
+    <div class="med-grid">
+      <div class="med-card reveal" style="--acc:#ef476f">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg></div>
+        <h3>Пульсоксиметрія (SpO₂)</h3><p>Два світлодіоди — 660 нм і 940 нм — просвічують палець. HbO₂ і Hb поглинають по-різному, і прилад миттєво визначає насичення крові киснем.</p>
+        <span class="tag">Поглинання</span>
+      </div>
+      <div class="med-card reveal" style="--acc:#ff9f1c">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 9V3"/><path d="M7.5 15h9"/></svg></div>
+        <h3>Фотометрія аналізів</h3><p>Забарвлені реактиви поглинають світло тим сильніше, чим більше в пробі речовини (A = εcl). Так визначають глюкозу, холестерин, білки.</p>
+        <span class="tag">Поглинання</span>
+      </div>
+      <div class="med-card reveal" style="--acc:#00b4d8">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.3"/><circle cx="19" cy="5" r="1.3"/><circle cx="18" cy="18" r="1.3"/><circle cx="6" cy="18" r="1.3"/><path d="M10.5 10.5L6.5 7M13.5 10.5l4-4.5M13.8 13.8l3.5 3.5M10.2 13.8l-3.5 3.5"/></svg></div>
+        <h3>Нефелометрія</h3><p>Розсіяне на імунних комплексах світло вимірюють під кутом: інтенсивність пропорційна кількості білків. Діагностика запалень та імунних хвороб.</p>
+        <span class="tag">Розсіювання</span>
+      </div>
+      <div class="med-card reveal" style="--acc:#ffd60a">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>Фототерапія жовтяниці</h3><p>Сині лампи (≈ 450 нм) опромінюють шкіру новонародженого: білірубін поглинає світло, перетворюється на розчинну форму і виводиться без ліків.</p>
+        <span class="tag">Поглинання</span>
+      </div>
+      <div class="med-card reveal" style="--acc:#8338ec">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3C7 3 3.5 7 3.5 12S7 21 12 21s8.5-4 8.5-9S17 3 12 3z"/><path d="M8 6.5c-1.8 1.5-3 3.3-3 5.5M16 6.5c1.8 1.5 3 3.3 3 5.5"/></svg></div>
+        <h3>Просвітління оптики</h3><p>Тонка плівка на лінзах мікроскопів та ендоскопів: відбиті хвилі гасять одна одну (інтерференція), і в прилад проходить до 99,5% світла.</p>
+        <span class="tag">Інтерференція</span>
+      </div>
+      <div class="med-card reveal" style="--acc:#2dc653">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3c5 3 5 6 0 9s-5 6 0 9M17 3c-5 3-5 6 0 9s5 6 0 9M8 6h8M8 12h8M8 18h8"/></svg></div>
+        <h3>Дифракційні методи</h3><p>Гратки в спектрометрах — для точних аналізів; рентгенівська дифракція відкрила структуру ДНК — основу генетичної діагностики.</p>
+        <span class="tag">Дифракція</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="quiz">
+  <div class="container">
+    <header class="sec-head reveal" style="text-align:center">
+      <p class="kicker2" style="--acc:#8338ec">Самоперевірка</p>
+      <h2>Тест: 8 запитань по темі</h2>
+      <div class="accent-bar" style="--acc:#8338ec;margin-left:auto;margin-right:auto"></div>
+    </header>
+    <div class="quiz-wrap reveal">
+      <div class="quiz-card" id="quizCard">
+        <noscript><p>Для проходження тесту увімкніть JavaScript у браузері.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="formulas">
+  <div class="container">
+    <header class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <p class="kicker2" style="--acc:#ef476f">Забрати з собою</p>
+      <h2>Шпаргалка формул</h2>
+      <div class="accent-bar" style="--acc:#ef476f"></div>
+    </header>
+    <div class="cheat-row reveal">
+      <div class="cheat" style="--acc:#ff9f1c"><div class="f">I = I₀·10<sup>−εcl</sup><br>A = ε·c·l</div><div class="t">Поглинання · Бугер–Ламберт–Бер</div></div>
+      <div class="cheat" style="--acc:#00b4d8"><div class="f">I<sub>розс</sub> ∝ 1/λ⁴</div><div class="t">Розсіювання · Релей</div></div>
+      <div class="cheat" style="--acc:#8338ec"><div class="f">Δ = m·λ — максимум<br>Δ = (2m+1)·λ/2 — мінімум</div><div class="t">Умови інтерференції</div></div>
+      <div class="cheat" style="--acc:#8338ec"><div class="f">Δx = λ·L / d</div><div class="t">Дослід Юнга · період смуг</div></div>
+      <div class="cheat" style="--acc:#2dc653"><div class="f">d·sin θ = m·λ</div><div class="t">Дифракційна гратка</div></div>
+      <div class="cheat" style="--acc:#2dc653"><div class="f">a·sin θ = k·λ</div><div class="t">Мінімуми однієї щілини</div></div>
+      <div class="cheat" style="--acc:#8338ec"><div class="f">2·d·n = (m+½)·λ</div><div class="t">Тонка плівка · максимум у відбитті</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>Оптика · для медицини</h4>
+        <p>Інтерактивний навчальний матеріал з фізики для студентів 1 курсу медичного коледжу. Усі симуляції спрощено для наочності, але закони в них — справжні.</p>
+      </div>
+      <div>
+        <div class="author-card">
+          <b>Анікушин Роман Сергійович</b>
+          Викладач фізики і астрономії<br>Медичний коледж · 1 курс · Фізика
+        </div>
+      </div>
+      <div>
+        <h4>Розділи</h4>
+        <a href="#absorb">Поглинання світла</a>
+        <a href="#scatter">Розсіювання світла</a>
+        <a href="#interf">Інтерференція</a>
+        <a href="#diffr">Дифракція</a>
+        <a href="#quiz">Тест</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 · Кабінет фізики і астрономії</span>
+      <span>«Світло — це хвиля, яка лікує» ✦</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" title="Догори">↑</button>
+
+<script>
+"use strict";
+/* ---------- діагностика: якщо щось упаде, ви побачите повідомлення ---------- */
+window.addEventListener('error',function(e){
+  var d=document.createElement('div');
+  d.textContent='⚠ Помилка скрипта: '+(e.message||'невідома');
+  d.style.cssText='position:fixed;left:12px;bottom:12px;z-index:999;background:#ef476f;color:#fff;padding:10px 14px;border-radius:10px;font:13px sans-serif;max-width:80vw;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+  document.body.appendChild(d);
+});
+
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+
+function wl2rgb(w){
+  var r=0,g=0,b=0;
+  if(w<440){r=-(w-440)/60;b=1}
+  else if(w<490){g=(w-440)/50;b=1}
+  else if(w<510){g=1;b=-(w-510)/20}
+  else if(w<580){r=(w-510)/70;g=1}
+  else if(w<645){r=1;g=-(w-645)/65}
+  else if(w<=780){r=1}
+  var f=1;
+  if(w<420)f=.3+.7*(w-380)/40; else if(w>700)f=.3+.7*(780-w)/80;
+  return [Math.round(255*r*f),Math.round(255*g*f),Math.round(255*b*f)];
+}
+function rgbStr(c,a){if(a===undefined)a=1;return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+function wlName(w){return w<445?'фіолетове':w<490?'синє':w<510?'блакитне':w<570?'зелене':w<590?'жовте':w<625?'помаранчеве':'червоне'}
+
+/* ---------- канваси: надійний розмір (працює навіть із прихованими) ---------- */
+var CV={};
+function makeCanvas(id,fallbackW,fallbackH){
+  var el=document.getElementById(id); if(!el)return null;
+  var o={el:el};
+  o.resize=function(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var r=el.getBoundingClientRect();
+    var w=r.width>10?r.width:(fallbackW||300);
+    var h=r.height>10?r.height:(fallbackH||200);
+    el.width=Math.round(w*dpr); el.height=Math.round(h*dpr);
+    o.x=el.getContext('2d'); o.x.setTransform(dpr,0,0,dpr,0,0);
+    o.w=w; o.h=h;
+  };
+  o.resize(); CV[id]=o; return o;
+}
+
+/* ---------- анімації лише для видимих блоків ---------- */
+var anims=new Set();
+function gate(el,fn){
+  if(!el||!('IntersectionObserver' in window)){ if(fn) anims.add(fn); return; }
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting) anims.add(fn); else anims.delete(fn); });
+  },{threshold:.03}).observe(el);
+}
+(function loop(t){
+  if(!document.hidden){ anims.forEach(function(f){ try{f(t)}catch(e){anims.delete(f);console.error(e)} }); }
+  requestAnimationFrame(loop);
+})(0);
+
+/* ================= ГЕРОЙ: хвилі + λ ================= */
+(function(){
+  try{
+    var heroC=makeCanvas('heroCanvas',800,500);
+    var low=document.createElement('canvas'); low.width=230; low.height=128;
+    var lx=low.getContext('2d'), limg=lx.createImageData(230,128);
+    gate(heroC.el,function(t){
+      var w=230,h=128,d=limg.data,k=.52,om=t*.0022;
+      for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+        var r1=Math.hypot(x-70,y-64), r2=Math.hypot(x-160,y-64);
+        var v=Math.cos(k*r1-om)+Math.cos(k*r2-om);
+        var i=Math.pow((v+2)/4,2)*1.15, p=(y*w+x)*4;
+        d[p]=8+i*95; d[p+1]=14+i*165; d[p+2]=32+i*223; d[p+3]=255;
+      }
+      lx.putImageData(limg,0,0);
+      heroC.x.clearRect(0,0,heroC.w,heroC.h);
+      heroC.x.drawImage(low,0,0,heroC.w,heroC.h);
+    });
+  }catch(e){console.error('hero:',e)}
+  var wl=$('#heroWL');
+  function heroLambda(){
+    var w=+wl.value,c=wl2rgb(w);
+    $('#heroSwatch').style.background=rgbStr(c);
+    $('#heroSwatch').style.color=rgbStr(c);
+    $('#heroName').textContent=wlName(w);
+    $('#heroWLv').textContent='λ = '+w+' нм';
+  }
+  wl.addEventListener('input',heroLambda); heroLambda();
+  $('#tickerTrack').innerHTML+=$('#tickerTrack').innerHTML;
+})();
+
+/* ================= ПОГЛИНАННЯ ================= */
+(function(){
+  try{
+    var SUBS={
+      hbo2:{peak:542,bands:[[542,14,1],[577,12,.9],[415,18,1.6],[940,45,.18]]},
+      hb:{peak:555,bands:[[555,16,.85],[430,20,1.7],[660,22,.55],[760,60,.22]]},
+      bil:{peak:450,bands:[[450,28,1.8]]}
+    };
+    var curSub='hbo2';
+    function mu(wl){
+      var s=0; SUBS[curSub].bands.forEach(function(b){
+        s+=b[2]*Math.exp(-Math.pow((wl-b[0])/b[1],2));});
+      return s;
+    }
+    var abC=$('#abC'),abL=$('#abL'),abWL=$('#abWL');
+    var abChart=makeCanvas('abChart',400,120);
+    function drawAbChart(){
+      var x=abChart.x,w=abChart.w,h=abChart.h;
+      x.clearRect(0,0,w,h);
+      var padL=6,padB=16,gw=w-padL-6,gh=h-padB-8;
+      var grad=x.createLinearGradient(padL,0,w-6,0);
+      for(var i=0;i<=10;i++){grad.addColorStop(i/10,rgbStr(wl2rgb(380+i*40)));}
+      x.fillStyle=grad;x.fillRect(padL,h-10,gw,6);
+      var max=0; SUBS[curSub].bands.forEach(function(b){if(b[2]>max)max=b[2]}); max*=1.05;
+      x.beginPath();
+      for(var j=0;j<=gw;j++){
+        var wl=380+j/gw*400, yy=h-padB-mu(wl)/max*gh;
+        if(j===0)x.moveTo(padL,yy);else x.lineTo(padL+j,yy);
+      }
+      x.strokeStyle='#aab6cf';x.lineWidth=2;x.stroke();
+      var wx=padL+(+abWL.value-380)/400*gw;
+      x.strokeStyle='#ffd60a';x.lineWidth=2;x.setLineDash([4,4]);
+      x.beginPath();x.moveTo(wx,6);x.lineTo(wx,h-padB);x.stroke();x.setLineDash([]);
+      x.fillStyle='#ffd60a';x.beginPath();x.arc(wx,6,3.5,0,7);x.fill();
+    }
+    function abUpdate(){
+      var c=+abC.value,l=+abL.value,wl=+abWL.value;
+      $('#abCv').textContent=c.toFixed(1)+' од.';
+      $('#abLv').textContent=l.toFixed(1)+' см';
+      $('#abWLv').textContent=wl+' нм';
+      var A=mu(wl)*c*l*.12, T=Math.pow(10,-A), col=wl2rgb(wl);
+      var bi=$('#beamIn');
+      bi.style.background=rgbStr(col);
+      bi.style.boxShadow='0 0 18px 3px '+rgbStr(col,.55);
+      var bo=$('#beamOut');
+      bo.style.background=rgbStr(col);
+      bo.style.opacity=(.06+.94*T);
+      bo.style.boxShadow='0 0 '+(8+14*T)+'px 2px '+rgbStr(col,.5*T);
+      $('#liquid').style.background=rgbStr(col,clamp(.15+A*.32,0,.95));
+      $('#roA').textContent=A.toFixed(2);
+      $('#roT').textContent=(T*100).toFixed(1)+'%';
+      drawAbChart();
+    }
+    [abC,abL,abWL].forEach(function(el){el.addEventListener('input',abUpdate)});
+    $$('.pbtn[data-sub]').forEach(function(b){
+      b.addEventListener('click',function(){
+        $$('.pbtn[data-sub]').forEach(function(x){x.classList.remove('on')});
+        b.classList.add('on'); curSub=b.dataset.sub;
+        abWL.value=SUBS[curSub].peak; abUpdate();
+      });
+    });
+    abUpdate();
+  }catch(e){
+    console.error('absorb:',e);
+    $('#labAbsorb').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити симуляцію поглинання: '+e.message+'</div>');
+  }
+})();
+
+/* ================= РОЗСІЮВАННЯ ================= */
+(function(){
+  try{
+    var scC=makeCanvas('scC',560,215);
+    var scWL=$('#scWL'),scD=$('#scD');
+    var parts=[];
+    for(var i=0;i<150;i++)parts.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*1.4,ph:Math.random()*7});
+    function scS(wl){return Math.pow(550/wl,4)}
+    gate(scC.el,function(t){
+      var x=scC.x,w=scC.w,h=scC.h;
+      x.clearRect(0,0,w,h);
+      var wl=+scWL.value,dens=+scD.value/100,s=scS(wl)*dens,col=wl2rgb(wl);
+      var by=h*.46,bh=24,x0=14,x1=w-14;
+      var warm=[255,Math.round(255*(1-.35*clamp(s,0,1))),Math.round(255*(1-.8*clamp(s,0,1)))];
+      var g=x.createLinearGradient(x0,0,x1,0);
+      g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,rgbStr(warm,.95));
+      x.fillStyle=g;x.fillRect(x0,by,x1-x0,bh);
+      x.fillStyle=rgbStr(col,.28*clamp(s,0,1));x.fillRect(x0,by,x1-x0,bh);
+      var mx=w*.52;
+      x.fillStyle=rgbStr(col,.16*clamp(s,0,1));
+      x.beginPath();x.moveTo(mx-30,by);x.lineTo(mx+30,by);x.lineTo(mx+14,20);x.lineTo(mx-14,20);x.closePath();x.fill();
+      parts.forEach(function(p,i){
+        if(i/150>dens)return;
+        var px=x0+p.x*(x1-x0),py=by-6+p.y*(bh+12);
+        x.fillStyle='rgba(255,255,255,'+(.25+.3*Math.abs(Math.sin(t*.001+p.ph)))+')';
+        x.beginPath();x.arc(px,py,p.r,0,7);x.fill();
+      });
+      x.strokeStyle='#3a4d7c';x.lineWidth=1.5;
+      x.beginPath();x.arc(mx,16,11,0,7);x.stroke();
+      x.fillStyle=rgbStr(col,clamp(.15+.85*s/8,0,1));
+      x.shadowColor=rgbStr(col);x.shadowBlur=14*clamp(s,0,1);
+      x.beginPath();x.arc(mx,16,8,0,7);x.fill();x.shadowBlur=0;
+    });
+    function scUpdate(){
+      var wl=+scWL.value,s=scS(wl)*(+scD.value/100),col=wl2rgb(wl);
+      $('#scWLv').textContent=wl+' нм';$('#scDv').textContent=scD.value+'%';
+      $('#scMult').textContent='×'+scS(wl).toFixed(1);
+      var ls=$('#lampSide');
+      ls.style.background=rgbStr(col,clamp(.15+.85*s/6,0,1));
+      ls.style.boxShadow='0 0 '+(10+18*clamp(s,0,1))+'px '+rgbStr(col,.7);
+      var f=clamp(1-.8*s,0,1);
+      var warm=[255,Math.round(255*(1-.35*(1-f))),Math.round(255*(1-.8*(1-f)))];
+      var lf=$('#lampFwd');
+      lf.style.background=rgbStr(warm,.25+.75*f);
+      lf.style.boxShadow='0 0 '+(6+14*f)+'px '+rgbStr(warm,.6);
+      $('#scSide').textContent='×'+(s>.01?s.toFixed(1):'0');
+      $('#scFwd').textContent='−'+Math.round(clamp(.8*s,0,.98)*100)+'%';
+    }
+    scWL.addEventListener('input',scUpdate);scD.addEventListener('input',scUpdate);scUpdate();
+  }catch(e){
+    console.error('scatter:',e);
+    $('#labScatter').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити симуляцію розсіювання: '+e.message+'</div>');
+  }
+})();
+
+/* ================= ДОСЛІД ЮНГА ================= */
+(function(){
+  try{
+    var yC=makeCanvas('youngC',680,300);
+    var yWL=$('#yWL'),yD=$('#yD'),yL=$('#yL');
+    gate(yC.el,function(t){
+      var x=yC.x,w=yC.w,h=yC.h;
+      x.clearRect(0,0,w,h);
+      var wl=+yWL.value,dmm=+yD.value,L=+yL.value,cy=h/2;
+      var col=wl2rgb(wl);
+      var bx=Math.round(w*.19),sx=bx+6,ex=Math.round(w*.8);
+      var dPix=14+dmm*56;
+      x.strokeStyle='rgba(255,255,255,.5)';x.setLineDash([3,5]);x.lineWidth=1.5;
+      x.beginPath();x.moveTo(16,cy);x.lineTo(bx,cy);x.stroke();x.setLineDash([]);
+      x.fillStyle='#fff';x.shadowColor='#fff';x.shadowBlur=12;
+      x.beginPath();x.arc(14,cy,5,0,7);x.fill();x.shadowBlur=0;
+      x.fillStyle='#33415f';
+      x.fillRect(bx,0,6,Math.max(0,cy-dPix/2-4));
+      x.fillRect(bx,cy-dPix/2+4,6,Math.max(0,dPix-8));
+      x.fillRect(bx,cy+dPix/2+4,6,Math.max(0,h-(cy+dPix/2+4)));
+      var lp=wl/13,spd=(t*.05)%lp;
+      x.lineWidth=1.4;
+      [cy-dPix/2,cy+dPix/2].forEach(function(sy){
+        for(var r=spd;r<ex-sx;r+=lp){
+          x.strokeStyle='rgba(140,215,255,'+(.5*(1-r/(ex-sx)))+')';
+          x.beginPath();x.arc(sx,sy,r,-1.2,1.2);x.stroke();
+        }});
+      var pxpm=5000, scw=Math.min(28,w*.045);
+      for(var yy=0;yy<h;yy++){
+        var ys=(yy-cy)/pxpm;
+        var I=Math.pow(Math.cos(Math.PI*dmm*1e-3*ys/(wl*1e-9*L)),2);
+        x.fillStyle='rgb('+Math.round(col[0]*I+10)+','+Math.round(col[1]*I+12)+','+Math.round(col[2]*I+18)+')';
+        x.fillRect(ex,yy,scw,1.2);
+      }
+      var dxpx=wl*1e-9*L/(dmm*1e-3)*pxpm;
+      if(dxpx>=2.5&&cy+dxpx<h){
+        x.strokeStyle='#ffd60a';x.lineWidth=2;
+        x.beginPath();x.moveTo(ex+scw+5,cy);x.lineTo(ex+scw+5,cy+dxpx);x.stroke();
+        x.beginPath();x.moveTo(ex+scw+1,cy);x.lineTo(ex+scw+9,cy);
+        x.moveTo(ex+scw+1,cy+dxpx);x.lineTo(ex+scw+9,cy+dxpx);x.stroke();
+      }
+    });
+    function yUpdate(){
+      var wl=+yWL.value,dmm=+yD.value,L=+yL.value;
+      $('#yWLv').textContent=wl+' нм';$('#yDv').textContent=dmm.toFixed(2)+' мм';$('#yLv').textContent=L.toFixed(1)+' м';
+      var dx=wl*1e-9*L/(dmm*1e-3)*1000;
+      $('#roDX').textContent=dx.toFixed(2)+' мм';
+      $('#roCol').textContent=wlName(wl);
+      $('#yNote').textContent=(dx*5<3)?
+        'Смуги надто дрібні, щоб око їх розрізнило. Збільшіть L або зменшіть d!':
+        'Хвилі від двох щілин накладаються: жовта дужка праворуч — один період Δx.';
+    }
+    [yWL,yD,yL].forEach(function(el){el.addEventListener('input',yUpdate)});
+    yUpdate();
+  }catch(e){
+    console.error('young:',e);
+    $('#labYoung').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити дослід Юнга: '+e.message+'</div>');
+  }
+})();
+
+/* ================= МИЛЬНА ПЛІВКА ================= */
+(function(){
+  try{
+    var filmC=makeCanvas('filmC',320,170);
+    var fd=$('#fd');
+    function filmI(d,lam){return Math.pow(Math.sin(2*Math.PI*1.33*d/lam),2)}
+    function drawFilm(){
+      var x=filmC.x,w=filmC.w,h=filmC.h,dmax=+fd.value;
+      $('#fdV').textContent=dmax+' нм';
+      for(var y=0;y<h;y+=2){
+        var d=30+(y/h)*dmax;
+        var r=Math.round(16+239*Math.pow(filmI(d,650),.85));
+        var g=Math.round(16+239*Math.pow(filmI(d,546),.85));
+        var b=Math.round(16+239*Math.pow(filmI(d,464),.85));
+        x.fillStyle='rgb('+r+','+g+','+b+')';x.fillRect(0,y,w,2);
+      }
+      x.fillStyle='rgba(255,255,255,.8)';x.font='11px monospace';
+      x.fillText('d → 0 (чорна плівка)',8,14);
+      x.fillText('d = '+dmax+' нм',8,h-8);
+    }
+    fd.addEventListener('input',drawFilm);drawFilm();
+    window.__drawFilm=drawFilm;
+  }catch(e){
+    console.error('film:',e);
+    $('#labFilm').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити модель плівки: '+e.message+'</div>');
+  }
+})();
+
+/* ================= ГРАТКА ================= */
+(function(){
+  try{
+    var grC=makeCanvas('grC',680,330);
+    var grN=$('#grN');
+    function drawGrating(){
+      var x=grC.x,w=grC.w,h=grC.h;
+      x.clearRect(0,0,w,h);
+      var N=+grN.value,dnm=1e6/N,cy=h/2,gx=Math.round(w*.24),x2=w-10;
+      var g=x.createLinearGradient(0,0,gx,0);
+      g.addColorStop(0,'rgba(255,255,255,.15)');g.addColorStop(1,'rgba(255,255,255,.95)');
+      x.fillStyle=g;x.fillRect(0,cy-9,gx,18);
+      x.strokeStyle='#9fb3d9';x.lineWidth=3;
+      x.beginPath();x.moveTo(gx,10);x.lineTo(gx,h-10);x.stroke();
+      x.strokeStyle='#5b6f9e';x.lineWidth=1.5;
+      for(var yy=16;yy<h-12;yy+=11){x.beginPath();x.moveTo(gx-5,yy);x.lineTo(gx+5,yy);x.stroke();}
+      x.fillStyle='rgba(255,255,255,.9)';x.fillRect(gx,cy-7,x2-gx,14);
+      var maxM=Math.floor(dnm/550);
+      for(var m=1;m<=maxM;m++){
+        for(var lam=420;lam<=680;lam+=8){
+          var s=m*lam/dnm; if(s>=1)continue;
+          var tan=s/Math.sqrt(1-s*s), col=rgbStr(wl2rgb(lam),.85);
+          x.strokeStyle=col;x.lineWidth=2.4;
+          x.beginPath();x.moveTo(gx,cy);x.lineTo(x2,cy-tan*(x2-gx));x.stroke();
+          x.beginPath();x.moveTo(gx,cy);x.lineTo(x2,cy+tan*(x2-gx));x.stroke();
+        }}
+      x.fillStyle='#7f8db1';x.font='11px monospace';
+      x.fillText('біле світло',10,cy-16);x.fillText('гратка',gx-18,24);
+      $('#grNv').textContent=N+' штр/мм';
+      $('#roGD').textContent=(dnm/1000).toFixed(2)+' мкм';
+      $('#roGM').textContent='m = '+maxM;
+    }
+    grN.addEventListener('input',drawGrating);drawGrating();
+    window.__drawGrating=drawGrating;
+  }catch(e){
+    console.error('grating:',e);
+    $('#labDiffr').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити гратку: '+e.message+'</div>');
+  }
+})();
+
+/* ================= ОДНА ЩІЛИНА ================= */
+(function(){
+  try{
+    var slC=makeCanvas('slC',680,250);
+    var slA=$('#slA'),slWL=$('#slWL');
+    function sinc(b){return Math.abs(b)<1e-9?1:Math.sin(b)/b}
+    function drawSlit(){
+      slC.resize(); /* гарантовано правильний розмір */
+      var x=slC.x,w=slC.w,h=slC.h;
+      x.clearRect(0,0,w,h);
+      var a=+slA.value*1e-6,wl=+slWL.value,L=1,col=wl2rgb(wl),cy=64,cx=w/2;
+      var pxpm=2500;
+      for(var xx=0;xx<w;xx++){
+        var ys=(xx-cx)/pxpm,b=Math.PI*a*ys/(wl*1e-9*L),I=Math.pow(sinc(b),2);
+        x.fillStyle='rgb('+Math.round(col[0]*I+8)+','+Math.round(col[1]*I+10)+','+Math.round(col[2]*I+14)+')';
+        x.fillRect(xx,cy-28,1.2,56);
+      }
+      var ax0=20,ax1=w-20,ay=h-36,ah=52;
+      x.strokeStyle='#33415f';x.lineWidth=1;
+      x.beginPath();x.moveTo(ax0,ay);x.lineTo(ax1,ay);x.stroke();
+      x.strokeStyle='#2dc653';x.lineWidth=2;x.beginPath();
+      for(var x2=ax0;x2<=ax1;x2++){
+        var ys2=(x2-cx)/pxpm,b2=Math.PI*a*ys2/(wl*1e-9*L),I2=Math.pow(sinc(b2),2);
+        var yy=ay-I2*ah;
+        if(x2===ax0)x.moveTo(x2,yy);else x.lineTo(x2,yy);
+      }
+      x.stroke();
+      var xmin=wl*1e-9*L/a*pxpm;
+      x.strokeStyle='#ffd60a';x.setLineDash([3,4]);
+      [cx-xmin,cx+xmin].forEach(function(px){
+        if(px>0&&px<w){x.beginPath();x.moveTo(px,cy-32);x.lineTo(px,ay);x.stroke();}});
+      x.setLineDash([]);
+      $('#slAv').textContent=slA.value+' мкм';$('#slWLv').textContent=wl+' нм';
+      $('#roSW').textContent=(2*wl*1e-9*L/a*1000).toFixed(1)+' мм';
+    }
+    slA.addEventListener('input',drawSlit);slWL.addEventListener('input',drawSlit);
+    window.__drawSlit=drawSlit;
+  }catch(e){
+    console.error('slit:',e);
+    $('#labDiffr').insertAdjacentHTML('beforeend','<div class="lab-error">Не вдалося запустити щілину: '+e.message+'</div>');
+  }
+})();
+
+/* ================= ВКЛАДКИ ДИФРАКЦІЇ ================= */
+(function(){
+  $$('.tabbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('.tabbtn').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      var isGr=b.dataset.t==='grating';
+      $('#demoGrating').classList.toggle('show',isGr);
+      $('#demoSlit').classList.toggle('show',!isGr);
+      setTimeout(function(){
+        if(isGr){ if(window.__drawGrating)window.__drawGrating(); }
+        else { if(window.__drawSlit)window.__drawSlit(); }
+      },40);
+    });
+  });
+})();
+
+/* ================= ТЕСТ ================= */
+(function(){
+  var QUIZ=[
+   {q:'Інтенсивність світла, розсіяного найдрібнішими частинками (за законом Релея), залежить від довжини хвилі як…',
+    o:['I ∝ λ⁴','I ∝ 1/λ⁴','I ∝ 1/λ²','не залежить від λ'],a:1,
+    e:'Короткохвильове (синє) світло розсіюється в кілька разів сильніше за червоне — тому небо блакитне, а захід сонця червоний.'},
+   {q:'За законом Бугера–Ламберта–Бера оптична густина A = ε·c·l прямо пропорційна…',
+    o:['тиску розчину','концентрації речовини та товщині шару','температурі джерела','частоті коливань'],a:1,
+    e:'Чим більше молекул на шляху пучка, тим більше фотонів поглинається. На цьому побудована лабораторна фотометрія.'},
+   {q:'Умова інтерференційного максимуму (світлої смуги):',
+    o:['Δ = (2m+1)·λ/2','Δ = m·λ','Δ = m·λ/4','Δ завжди дорівнює нулю'],a:1,
+    e:'Різниця ходу має дорівнювати цілому числу довжин хвиль — тоді хвилі приходять в однаковій фазі й підсилюють одна одну.'},
+   {q:'У досліді Юнга відстань між щілинами d зменшили. Що станеться з періодом смуг Δx = λL/d?',
+    o:['зменшиться','не зміниться','збільшиться','смуги зникнуть'],a:2,
+    e:'Δx обернено пропорційний d: вужча «пара» щілин → ширші смуги.'},
+   {q:'Дифракція світла — це…',
+    o:['розкладання світла на спектр при заломленні','огинання світловими хвилями перешкод і країв отворів','відбивання від дзеркала','поглинання фотонів атомами'],a:1,
+    e:'Хвиля «завертає» за перешкоду, якщо її розмір сузірний із довжиною хвилі — принцип Гюйгенса–Френеля.'},
+   {q:'Формула дифракційної гратки, що задає напрямки головних максимумів:',
+    o:['d·sin θ = m·λ','d·cos θ = λ/m','d = λ·L/Δx','I = I₀·10^(−εcl)'],a:0,
+    e:'m — порядок максимуму. Тому гратка розкладає біле світло на веселкові спектри.'},
+   {q:'Пульсоксиметр визначає сатурацію SpO₂ завдяки тому, що…',
+    o:['HbO₂ і Hb по-різному поглинають червоне (660 нм) та інфрачервоне (940 нм) світло','шкіра відбиває лише зелене світло','кров розсіює ультразвук','гемоглобін сам світиться'],a:0,
+    e:'Прилад порівнює поглинання на двох довжинах хвиль у пульсуючій артерії та обчислює частку оксигемоглобіну.'},
+   {q:'Просвітлення (антиблікове покриття) лінз об’єктивів і окулярів використовує…',
+    o:['дифракцію на гратці','інтерференцію у тонкій плівці','повне внутрішнє відбивання','поляризацію'],a:1,
+    e:'Товщину плівки підбирають так, щоб відбиті хвилі гасили одна одну, і більше світла проходило в оптику.'}
+  ];
+  var LTRS=['А','Б','В','Г'];
+  var qi=0,score=0,answered=false;
+  var card=$('#quizCard');
+  function render(){
+    answered=false;
+    if(qi>=QUIZ.length){
+      var pct=Math.round(score/QUIZ.length*100);
+      var em='📚',msg='Радимо пройти розділи ще раз — інтерактивні моделі вам допоможуть!';
+      if(score===8){em='🏆';msg='Блискуче! Ви справжній знавець хвильової оптики.'}
+      else if(score>=6){em='😊';msg='Дуже добре! Ще одне-два повторення — і буде ідеально.'}
+      else if(score>=4){em='👍';msg='Непогано, але варто переглянути теорію та симуляції вище.'}
+      card.innerHTML='<div class="qresult"><div class="big">'+em+'</div>'+
+        '<h3>'+score+' з '+QUIZ.length+' · '+pct+'%</h3><p>'+msg+'</p>'+
+        '<button class="qnext show" id="qRestart">↻ Пройти ще раз</button></div>';
+      $('#qRestart').onclick=function(){qi=0;score=0;render();};
+      return;
+    }
+    var Q=QUIZ[qi];
+    var segs=QUIZ.map(function(_,i){
+      return '<div class="qseg '+(i<qi?'done':i===qi?'cur':'')+'"></div>';}).join('');
+    var opts=Q.o.map(function(o,i){
+      return '<button class="opt" data-i="'+i+'"><span class="lt">'+LTRS[i]+'</span>'+o+'</button>';}).join('');
+    card.innerHTML='<div class="qprog">'+segs+'</div>'+
+      '<div class="qcount">ПИТАННЯ '+(qi+1)+' / '+QUIZ.length+' · БАЛИ: '+score+'</div>'+
+      '<div class="qq">'+Q.q+'</div><div id="opts">'+opts+'</div>'+
+      '<div class="qexplain" id="qExp"></div>'+
+      '<div class="qfoot"><span class="qscore">Оберіть відповідь</span>'+
+      '<button class="qnext" id="qNext">'+(qi===QUIZ.length-1?'Результат →':'Наступне питання →')+'</button></div>';
+    $$('#opts .opt').forEach(function(b){
+      b.onclick=function(){
+        if(answered)return;answered=true;
+        var i=+b.dataset.i;
+        $$('#opts .opt').forEach(function(x){x.disabled=true});
+        $$('#opts .opt')[Q.a].classList.add('correct');
+        if(i===Q.a){score++;}else{b.classList.add('wrong');}
+        var ex=$('#qExp');
+        ex.textContent=(i===Q.a?'✔ Правильно! ':'✘ Неправильно. ')+Q.e;
+        ex.classList.add('show');
+        $('#qNext').classList.add('show');
+      };
+    });
+    $('#qNext').onclick=function(){qi++;render();};
+  }
+  try{render()}catch(e){card.innerHTML='<div class="lab-error">Тест недоступний: '+e.message+'</div>'}
+})();
+
+/* ================= РЕВІЛ / НАВІГАЦІЯ / ІНШЕ ================= */
+(function(){
+  if('IntersectionObserver' in window){
+    var revObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}
+      });},{threshold:.12});
+    $$('.reveal').forEach(function(el){revObs.observe(el)});
+    var navLinks=$$('.navlinks a');
+    var secObs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){a.classList.toggle('active',a.dataset.sec===e.target.id)});
+        }});},{rootMargin:'-30% 0px -60% 0px'});
+    ['theory','absorb','scatter','interf','diffr','medicine','quiz'].forEach(function(id){
+      var el=document.getElementById(id); if(el)secObs.observe(el);});
+  }else{
+    $$('.reveal').forEach(function(el){el.classList.add('in')});
+  }
+  var toTop=$('#toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>600);},{passive:true});
+  toTop.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+
+  /* зміна розміру вікна */
+  var rt;
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){
+      Object.keys(CV).forEach(function(k){CV[k].resize()});
+      if(window.__drawGrating)window.__drawGrating();
+      if(window.__drawFilm)window.__drawFilm();
+      if($('#demoSlit').classList.contains('show')&&window.__drawSlit)window.__drawSlit();
+    },150);
+  });
+})();
+</script>
+</body>
+</html>
